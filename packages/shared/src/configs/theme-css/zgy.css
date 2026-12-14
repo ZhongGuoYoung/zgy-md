@@ -1,0 +1,254 @@
+/**
+ * ZGY Lab (枝果猿实验室) theme — Apple Bento v3.
+ * Layered over default.css. Px rhythm follows the brand spec, scaled by
+ * --md-font-size / --md-block-spacing so editor controls keep working.
+ * Body text uses hsl(var(--foreground)) (mode-aware; clipboard maps it to ink).
+ * Brand cards (finding / opinion) keep fixed light surfaces with fixed ink so
+ * they stay readable in the editor's dark preview; WeChat output is always light.
+ */
+
+/* ==================== Paragraph ==================== */
+p {
+  margin: 0 0 calc(16px * var(--md-block-spacing)) 0;
+  font-size: var(--md-font-size);
+  line-height: 1.82;
+  letter-spacing: 0.02em;
+  color: hsl(var(--foreground));
+  text-align: left;
+}
+
+/* ==================== H1 ==================== */
+h1 {
+  display: block;
+  padding: 0;
+  border: none;
+  margin: calc(28px * var(--md-block-spacing)) 0 calc(18px * var(--md-block-spacing)) 0;
+  color: hsl(var(--foreground));
+  font-size: calc(var(--md-font-size) * 1.375);
+  font-weight: 700;
+  line-height: 1.34;
+  letter-spacing: -0.025em;
+  text-align: left;
+}
+
+/* ==================== H2 ==================== */
+h2 {
+  display: block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  margin: calc(36px * var(--md-block-spacing)) 0 calc(14px * var(--md-block-spacing)) 0;
+  color: hsl(var(--foreground));
+  font-size: calc(var(--md-font-size) * 1.1875);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+/* ==================== H3 ==================== */
+h3 {
+  padding: 0;
+  border: none;
+  margin: calc(26px * var(--md-block-spacing)) 0 calc(10px * var(--md-block-spacing)) 0;
+  color: var(--md-primary-color);
+  font-size: calc(var(--md-font-size) * 1.03);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* ==================== Bold / Links ==================== */
+strong {
+  color: hsl(var(--foreground));
+  font-weight: 700;
+  background: transparent;
+}
+
+a {
+  color: var(--md-link-color);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(200, 75, 0, 0.35);
+}
+
+/* ==================== Blockquote (Bento card) ==================== */
+blockquote {
+  margin: calc(22px * var(--md-block-spacing)) 0;
+  padding: 18px 20px;
+  border: none;
+  border-left: none;
+  border-radius: 16px;
+  color: hsl(var(--foreground));
+  background: var(--md-blockquote-background, var(--blockquote-background));
+}
+
+blockquote > p {
+  font-size: calc(var(--md-font-size) * 0.9);
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  color: hsl(var(--foreground));
+  margin: 0;
+}
+
+/* ==================== ZGY alert cards ==================== */
+/* finding: deep pine hero pause */
+.markdown-alert-finding {
+  background: #024034;
+  border-radius: 18px;
+  padding: 22px 20px;
+  margin: calc(26px * var(--md-block-spacing)) 0;
+}
+
+.markdown-alert-finding > p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.markdown-alert-finding > p:not(.markdown-alert-title) {
+  font-size: calc(var(--md-font-size) * 0.84);
+  line-height: 1.72;
+}
+
+.markdown-alert-finding strong {
+  color: #ffffff;
+}
+
+/* opinion: warm tint paper card (fixed ink for dark-preview readability) */
+.markdown-alert-opinion {
+  background: #fff8f3;
+}
+
+.markdown-alert-opinion > p {
+  color: #3a3a3c;
+}
+
+.markdown-alert-opinion strong {
+  color: #1d1d1f;
+}
+
+/* Alert titles: icon + label row */
+.alert-title-experiment,
+.alert-title-finding,
+.alert-title-opinion,
+.alert-title-prompt,
+.alert-title-compare,
+.alert-title-verify,
+.alert-title-pitfall,
+.alert-title-data,
+.alert-title-models,
+.alert-title-time,
+.alert-title-reference,
+.alert-title-collect {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px 0;
+  font-size: calc(var(--md-font-size) * 0.75);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.alert-title-experiment,
+.alert-title-compare,
+.alert-title-verify,
+.alert-title-data,
+.alert-title-models,
+.alert-title-time,
+.alert-title-collect {
+  color: #024034;
+}
+
+.alert-title-finding {
+  color: #aef09e;
+}
+
+.alert-title-opinion,
+.alert-title-pitfall {
+  color: #c84b00;
+}
+
+.alert-title-prompt,
+.alert-title-reference {
+  color: #6e6e73;
+}
+
+/* ==================== Lists ==================== */
+ul,
+ol {
+  margin: 0 0 calc(16px * var(--md-block-spacing)) 0;
+  padding-left: 20px;
+}
+
+li {
+  margin: 0 0 6px 0;
+  font-size: var(--md-font-size);
+  line-height: 1.82;
+  letter-spacing: 0.02em;
+  color: hsl(var(--foreground));
+}
+
+/* ==================== Inline code ==================== */
+.codespan {
+  font-size: calc(var(--md-font-size) * 0.84);
+  color: var(--md-primary-color);
+  background: #f5f5f7;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: none;
+}
+
+/* ==================== Code blocks ==================== */
+pre.code__pre,
+.hljs.code__pre {
+  background: #161618;
+  border-radius: 16px;
+  margin: calc(22px * var(--md-block-spacing)) 8px;
+}
+
+/* ==================== Images ==================== */
+img {
+  display: block;
+  max-width: 100%;
+  margin: calc(22px * var(--md-block-spacing)) auto calc(8px * var(--md-block-spacing)) auto;
+  border-radius: 16px;
+}
+
+figcaption,
+.md-figcaption {
+  text-align: center;
+  font-size: calc(var(--md-font-size) * 0.78);
+  color: #86868b;
+  margin-top: 6px;
+  margin-bottom: calc(20px * var(--md-block-spacing));
+}
+
+/* ==================== Tables ==================== */
+table {
+  font-size: calc(var(--md-font-size) * 0.84);
+  margin: calc(22px * var(--md-block-spacing)) 0;
+}
+
+th {
+  border: none;
+  border-bottom: 1px solid #e5e5ea;
+  padding: 11px 8px;
+  color: #6e6e73;
+  font-weight: 600;
+  background: transparent;
+  text-align: left;
+}
+
+td {
+  border: none;
+  border-bottom: 1px solid #f2f2f7;
+  padding: 11px 8px;
+  color: hsl(var(--foreground));
+}
+
+/* ==================== Horizontal rule ==================== */
+hr {
+  border: none;
+  border-top: 1px solid #ebebf0;
+  margin: calc(32px * var(--md-block-spacing)) 0;
+  transform: none;
+  height: auto;
+}
